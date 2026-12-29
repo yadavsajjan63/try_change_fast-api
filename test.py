@@ -1,6 +1,22 @@
 from fastapi import FastAPI, HTTPException, Query
+from pydantic import BaseModel
+
+class emp(BaseModel):
+	empid: int
+	name: str
+	salary: float
 
 app = FastAPI()
+
+@app.post("/emp")
+def get_emp(emp: emp):
+	return {
+		'emp_name': emp.name,
+		'info': emp
+	}
+
+
+
 
 @app.get('/')
 def home():
