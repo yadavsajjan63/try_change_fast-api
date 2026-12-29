@@ -55,24 +55,21 @@ def predict(hours_studied: int = 0, attendance: int = 0):
 			'predicted_score': score_predicted
 		}
 
-
 @app.get("/factorial")
 def fact(n: int = 5):
-	ans = 1
-	for i in range(1, n+1):
-		ans *= i
-	return {
-		'number': n,
-		'factorial': ans
-	}
-@app.get("/factorial/{n}")
-def fact(n: int):
-        ans = 1
-        for i in range(1, n+1):
-                ans *= i
-        return {
-                'number': n,
-                'factorial': ans
-        }
 
+    if n < 0:
+        raise HTTPException(
+            status_code=400,
+            detail="Number cannot be negative"
+        )
 
+    ans = 1
+
+    for i in range(1, n + 1):
+        ans *= i
+
+    return {
+        "number": n,
+        "factorial": ans
+    }
