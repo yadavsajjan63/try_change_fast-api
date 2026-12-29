@@ -34,3 +34,45 @@ def bros(n: str):
 @app.get('/shr')
 def shr():
 	return {'msg for op girl':'you are overpowered'}
+
+
+@app.get("/students")
+def get_students(department: str = "all", limit: int = 10):
+	return {
+		'department': department,
+		'students':[
+			'raj','shyam','suresh'
+		],
+		'limit': limit
+	}
+
+@app.get("/predict")
+def predict(hours_studied: int = 0, attendance: int = 0):
+		score_predicted = hours_studied * 8 + attendance * 0.2
+		return {
+			'hours studied': hours_studied,
+			'attendance': attendance,
+			'predicted_score': score_predicted
+		}
+
+
+@app.get("/factorial")
+def fact(n: int = 5):
+	ans = 1
+	for i in range(1, n+1):
+		ans *= i
+	return {
+		'number': n,
+		'factorial': ans
+	}
+@app.get("/factorial/{n}")
+def fact(n: int):
+        ans = 1
+        for i in range(1, n+1):
+                ans *= i
+        return {
+                'number': n,
+                'factorial': ans
+        }
+
+
