@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 
 app = FastAPI()
 
@@ -73,3 +73,18 @@ def fact(n: int = 5):
         "number": n,
         "factorial": ans
     }
+@app.get("/fibonacci")
+def fibonacci(n: int = Query(default = 5, ge = 0)):
+	if n == 0:
+		return {'number': n, 'sequence': []}
+	l = [0]
+	n1 = 0
+	n2 = 1
+	for i in range(n-1):
+		x = n1+n2
+		l.append(x)
+		n1 = n2
+		n2 = x
+	return {'number': n,
+		'sequence':l
+	}
